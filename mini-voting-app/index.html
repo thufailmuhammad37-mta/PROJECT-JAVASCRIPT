@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Voting Mini - Bahasa Pemrograman Pemula</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Judul Voting -->
+    <header class="header">
+      <span class="badge">Pondok Pesantren HSI • Pemrograman Web</span>
+      <h1>🚀 Pilih Bahasa Pemrograman Favoritmu!</h1>
+      <p class="subtitle">Bahasa mana yang paling cocok untuk dipelajari pertama kali oleh pemula?</p>
+    </header>
+
+    <!-- Umpan Balik / Pesan Status -->
+    <div id="feedback" class="feedback-box">
+      💡 Klik tombol <strong>Vote</strong> pada kandidat pilihanmu di bawah.
+    </div>
+
+    <!-- Pemenang Saat Ini (Bonus) -->
+    <div class="leader-board">
+      <span>🏆 Pemenang Saat Ini: </span>
+      <strong id="topCandidate">-</strong>
+    </div>
+
+    <!-- Grid Kartu Kandidat (6 Pilihan) -->
+    <div class="candidate-grid">
+      
+      <!-- Kandidat 1: Python -->
+      <div class="card card-python">
+        <div class="icon">🐍</div>
+        <h2>Python</h2>
+        <p class="desc">Sintaks mirip bahasa Inggris, sangat ramah pemula.</p>
+
+        <div class="vote-info">
+          <span>Jumlah Suara:</span>
+          <strong id="votesPython">0</strong>
+        </div>
+
+        <div class="progress-bar-bg">
+          <div id="barPython" class="progress-bar" style="width: 0%;"></div>
+        </div>
+        <span id="percentPython" class="percent-text">0%</span>
+
+        <button id="btnPython" class="btn-vote">Vote Python</button>
+      </div>
+
+      <!-- Kandidat 2: JavaScript -->
+      <div class="card card-js">
+        <div class="icon">🟨</div>
+        <h2>JavaScript</h2>
+        <p class="desc">Bahasa utama web, membuat tampilan interaktif.</p>
+
+        <div class="vote-info">
+          <span>Jumlah Suara:</span>
+          <strong id="votesJS">0</strong>
+        </div>
+
+        <div class="progress-bar-bg">
+          <div id="barJS" class="progress-bar" style="width: 0%;"></div>
+        </div>
+        <span id="percentJS" class="percent-text">0%</span>
+
+        <button id="btnJS" class="btn-vote">Vote JavaScript</button>
+      </div>
+
+      <!-- Kandidat 3: HTML & CSS -->
+      <div class="card card-html">
+        <div class="icon">🎨</div>
+        <h2>HTML & CSS</h2>
+        <p class="desc">Fondasi dasar pembuatan struktur & desain website.</p>
+
+        <div class="vote-info">
+          <span>Jumlah Suara:</span>
+          <strong id="votesHTML">0</strong>
+        </div>
+
+        <div class="progress-bar-bg">
+          <div id="barHTML" class="progress-bar" style="width: 0%;"></div>
+        </div>
+        <span id="percentHTML" class="percent-text">0%</span>
+
+        <button id="btnHTML" class="btn-vote">Vote HTML & CSS</button>
+      </div>
+
+      <!-- Kandidat 4: C++ -->
+      <div class="card card-cpp">
+        <div class="icon">⚙️</div>
+        <h2>C++</h2>
+        <p class="desc">Bagus untuk memahami logika dasar komputer & logika ketat.</p>
+
+        <div class="vote-info">
+          <span>Jumlah Suara:</span>
+          <strong id="votesCPP">0</strong>
+        </div>
+
+        <div class="progress-bar-bg">
+          <div id="barCPP" class="progress-bar" style="width: 0%;"></div>
+        </div>
+        <span id="percentCPP" class="percent-text">0%</span>
+
+        <button id="btnCPP" class="btn-vote">Vote C++</button>
+      </div>
+
+      <!-- Kandidat 5: Scratch -->
+      <div class="card card-scratch">
+        <div class="icon">🧩</div>
+        <h2>Scratch</h2>
+        <p class="desc">Pemrograman visual berbasis blok tanpa mengetik kode.</p>
+
+        <div class="vote-info">
+          <span>Jumlah Suara:</span>
+          <strong id="votesScratch">0</strong>
+        </div>
+
+        <div class="progress-bar-bg">
+          <div id="barScratch" class="progress-bar" style="width: 0%;"></div>
+        </div>
+        <span id="percentScratch" class="percent-text">0%</span>
+
+        <button id="btnScratch" class="btn-vote">Vote Scratch</button>
+      </div>
+
+      <!-- Kandidat 6: PHP -->
+      <div class="card card-php">
+        <div class="icon">🐘</div>
+        <h2>PHP</h2>
+        <p class="desc">Sangat populer untuk membuat backend & web dinamis.</p>
+
+        <div class="vote-info">
+          <span>Jumlah Suara:</span>
+          <strong id="votesPHP">0</strong>
+        </div>
+
+        <div class="progress-bar-bg">
+          <div id="barPHP" class="progress-bar" style="width: 0%;"></div>
+        </div>
+        <span id="percentPHP" class="percent-text">0%</span>
+
+        <button id="btnPHP" class="btn-vote">Vote PHP</button>
+      </div>
+
+    </div>
+
+    <!-- Ringkasan Suara & Reset -->
+    <footer class="summary-box">
+      <div class="total-badge">
+        Total Seluruh Suara: <span id="totalVotes">0</span>
+      </div>
+      <button id="btnReset" class="btn-reset">🔄 Reset Pemungutan Suara</button>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
