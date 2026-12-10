@@ -1,0 +1,9 @@
+import { days } from "../data/seedHabits";
+export default function HabitCard({habit,onToggle,onEdit,onDelete}) {
+  const count = habit.logs.filter(Boolean).length;
+  return <article className="panel rounded-2xl p-5">
+    <div className="flex flex-wrap items-start justify-between gap-3"><div><span className="rounded-full bg-emerald-300/10 px-2.5 py-1 text-xs font-semibold text-emerald-200">{habit.category}</span><h3 className="mt-3 text-lg font-bold text-white">{habit.name}</h3><p className="mt-1 text-sm text-slate-400">{count} dari {habit.target} hari minggu ini</p></div><div className="flex gap-2"><button onClick={()=>onEdit(habit)} className="btn-secondary text-sm">Edit</button><button onClick={()=>onDelete(habit.id)} className="rounded-xl border border-rose-400/30 px-3 py-2 text-sm text-rose-300">Hapus</button></div></div>
+    <div className="mt-5 grid grid-cols-7 gap-2">{days.map((day,i)=><button key={day} onClick={()=>onToggle(habit.id,i)} aria-label={`${day}: ${habit.logs[i] ? "selesai" : "belum selesai"}`} className="flex flex-col items-center gap-2"><span className="text-[11px] text-slate-500">{day}</span><span className={`grid h-9 w-9 place-items-center rounded-xl border text-sm font-bold ${habit.logs[i] ? "border-emerald-300 bg-emerald-300 text-emerald-950" : "border-slate-700 bg-slate-900 text-slate-500 hover:border-emerald-300"}`}>{habit.logs[i] ? "✓" : "·"}</span></button>)}</div>
+    <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full bg-emerald-300 transition-all" style={{width:`${Math.min(100,count/habit.target*100)}%`}}/></div>
+  </article>;
+}

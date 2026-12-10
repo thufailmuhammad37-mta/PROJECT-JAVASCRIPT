@@ -1,0 +1,6 @@
+import { useEffect, useState } from "react";
+export default function ApiQuote() {
+ const [quote,setQuote]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState("");
+ useEffect(()=>{let active=true;fetch("https://dummyjson.com/quotes/random").then(r=>{if(!r.ok)throw new Error("API error");return r.json();}).then(d=>{if(active)setQuote(d);}).catch(()=>{if(active)setError("Kutipan belum dapat dimuat. Coba lagi nanti.");}).finally(()=>{if(active)setLoading(false);});return()=>{active=false};},[]);
+ return <section className="panel rounded-2xl p-5"><p className="text-xs font-bold uppercase tracking-widest text-emerald-300">Motivasi hari ini</p>{loading?<p className="mt-3 text-sm text-slate-400">Memuat kutipan...</p>:error?<p className="mt-3 text-sm text-amber-200">{error}</p>:<><blockquote className="mt-3 text-lg font-semibold leading-7 text-white">“{quote.quote}”</blockquote><p className="mt-2 text-sm text-slate-400">— {quote.author}</p></>}<p className="mt-4 text-[11px] text-slate-600">Sumber: DummyJSON Quotes API.</p></section>;
+}
